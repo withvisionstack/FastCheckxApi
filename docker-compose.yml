@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  api:
+    build:
+      context: .
+      # se você tiver “stages” no seu Dockerfile, pode especificar target
+      # target: final  
+    image: minha_api:latest
+    container_name: minha_api
+    ports:
+      - "3000:3000"
+    environment:
+      RUST_LOG: "info"
+      HOST: "0.0.0.0"
+      PORT: "3000"
+    restart: unless-stopped
